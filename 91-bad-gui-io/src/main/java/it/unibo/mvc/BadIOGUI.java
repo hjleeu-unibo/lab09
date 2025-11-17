@@ -14,8 +14,8 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.util.List;
+// import java.nio.file.Files;
+// import java.util.List;
 import java.util.Random;
 
 /**
@@ -67,6 +67,12 @@ public class BadIOGUI {
                 }
             }
         });
+
+        final JPanel newjPanel = new JPanel();
+        newjPanel.setLayout(new BoxLayout(newjPanel, PROPORTION));
+        canvas.removeAll();
+        canvas.add(newjPanel);
+        newjPanel.add(write);
     }
 
     private void display() {
