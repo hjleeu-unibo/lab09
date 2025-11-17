@@ -14,8 +14,10 @@ import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
-// import java.nio.file.Files;
-// import java.util.List;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -69,10 +71,29 @@ public class BadIOGUI {
         });
 
         final JPanel newjPanel = new JPanel();
-        newjPanel.setLayout(new BoxLayout(newjPanel, PROPORTION));
+        newjPanel.setLayout(new BoxLayout(newjPanel, BoxLayout.X_AXIS));
         canvas.removeAll();
-        canvas.add(newjPanel);
+        canvas.add(newjPanel, BorderLayout.CENTER);
         newjPanel.add(write);
+
+        final JButton read = new JButton("Read");
+        newjPanel.add(read);
+
+        read.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(final ActionEvent ignored) {
+                try {
+                    final Path p = Paths.get(PATH);
+                    final List<String> lines = Files.readAllLines(p, StandardCharsets.UTF_8);
+                    for (final String s: lines) {
+                        System.out.println(s); // NOPMD
+                    }
+                } catch (final IOException e) {
+                    JOptionPane.showMessageDialog(frame, e, "Error", JOptionPane.ERROR_MESSAGE);
+                    e.printStackTrace(); // NOPMD: allowed as this is just an exercise
+                }
+            }
+        });
     }
 
     private void display() {
@@ -98,6 +119,8 @@ public class BadIOGUI {
          * OK, ready to push the frame onscreen
          */
         frame.setVisible(true);
+
+        frame.pack();
     }
 
     /**
